@@ -262,7 +262,7 @@ struct AlbumCard: View {
                         GeometryReader { g in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(.white.opacity(0.15))
-                                Capsule().fill(monitor.palette.map { Color(nsColor: $0.accent) } ?? .white)
+                                Capsule().fill(LyrikAccent.current(monitor))
                                     .frame(width: g.size.width * p)
                             }
                         }

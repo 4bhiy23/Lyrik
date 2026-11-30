@@ -23,11 +23,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         WordVisualResolver.shared.preload()
 
         setUpStatusItem()
+        showGallery()
 
         let args = CommandLine.arguments
-        if !settings.onboardingDone || args.contains("--open-window") || args.contains("--snapshot") {
-            showGallery()
-        }
         if let i = args.firstIndex(of: "--snapshot"), i + 1 < args.count {
             let dir = URL(fileURLWithPath: args[i + 1])
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in

@@ -32,10 +32,9 @@ if CommandLine.arguments.count >= 5, CommandLine.arguments[1] == "--lyrics-test"
     exit(0)
 }
 
-MainActor.assumeIsolated {
-    let app = NSApplication.shared
-    let delegate = AppDelegate()
-    app.delegate = delegate
-    app.setActivationPolicy(.accessory)
-    app.run()
-}
+let app = NSApplication.shared
+// Keep the AppKit event loop outside the Swift actor check.
+let delegate = MainActor.assumeIsolated { AppDelegate() }
+app.delegate = delegate
+app.setActivationPolicy(.accessory)
+app.run()

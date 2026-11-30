@@ -88,7 +88,6 @@ final class NowPlayingMonitor: ObservableObject {
         if inFlight { pendingPoll = true; return }
         inFlight = true
         let knownAccess = access
-        let othersPlaying = sample?.state == .playing ? sample?.player : nil
         let mayAsk = mayAskForConsent
         let everAllowed = Self.everAllowed
         let requested = consentRequested
@@ -102,14 +101,17 @@ final class NowPlayingMonitor: ObservableObject {
             var access: [PlayerKind: AutomationAccess] = [:]
             var newlyAllowed: [PlayerKind] = []
             for player in PlayerKind.allCases {
-                guard player.isInstalled else { reads[player] = .notInstalled; access[player] = .unknown; continue }
-                guard player.isRunning else { reads[player] = .closed; access[player] = knownAccess[player] ?? .unknown; continue }
+                guard player.isRunning else {
+                    let installed = player.isInstalled
+                    reads[player] = installed ? .closed : .notInstalled
+                    access[player] = installed ? (knownAccess[player] ?? .unknown) : .unknown
+                    continue
+                }
 
                 let known = everAllowed.contains(player.rawValue) || knownAccess[player] == .allowed || knownAccess[player] == .denied
                 let wouldPrompt = !known && !requested.contains(player)
-                // Never surprise the user with a prompt before onboarding, nor for a
-                // second player while the first one is already playing.
-                if wouldPrompt && (!mayAsk || (othersPlaying != nil && othersPlaying != player)) {
+                // After onboarding, either player can connect while the other is playing.
+                if wouldPrompt && !mayAsk {
                     reads[player] = .needsConsent
                     access[player] = .notAsked
                     continue
@@ -326,7 +328,6 @@ final class NowPlayingMonitor: ObservableObject {
 
     /// Reads `player` now, which makes macOS show its consent prompt if it has not asked yet.
     func requestAccess(_ player: PlayerKind) {
-        mayAskForConsent = true
         consentRequested.insert(player)
         access[player] = nil
         Log.write("players: asking about \(player.rawValue)")
@@ -336,6 +337,7 @@ final class NowPlayingMonitor: ObservableObject {
     /// After `tccutil reset`, forget what macOS had answered.
     func forgetAccess() {
         Self.everAllowed = []
+        consentRequested = []
         access = [:]
     }
 }

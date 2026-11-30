@@ -16,6 +16,7 @@ let package = Package(
                 .linkedFramework("NaturalLanguage"),
                 .linkedFramework("CoreServices"),
             ]
-        )
+        ),
+        .testTarget(name: "LyrikTests", dependencies: ["Lyrik"])
     ]
 )

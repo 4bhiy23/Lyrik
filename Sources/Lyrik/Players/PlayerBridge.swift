@@ -14,7 +14,6 @@ final class PlayerBridge: @unchecked Sendable {
     /// Reads one player. Never launches it: the script checks `is running` first.
     func read(_ player: PlayerKind) -> PlayerRead {
         dispatchPrecondition(condition: .onQueue(queue))
-        guard player.isInstalled else { return .notInstalled }
         guard player.isRunning else { return .closed }
 
         guard let script = readScript(for: player) else {

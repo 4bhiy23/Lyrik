@@ -68,8 +68,8 @@ To uninstall, quit Lyrik from its menu bar icon and move `/Applications/Lyrik.ap
 
 ## ▶️ Run it
 
-**From Applications:** open **Lyrik** from Spotlight, Launchpad or Finder. It is a menu bar app, so it has no
-Dock icon. Look for the Lyrik icon at the top right of the screen.
+**From Applications:** open **Lyrik** from Spotlight, Launchpad or Finder to show its main window.
+While it runs, look for the Lyrik icon at the top right of the screen. Closing the main window quits Lyrik.
 
 **Without installing:** build, then open it straight from the build folder:
 

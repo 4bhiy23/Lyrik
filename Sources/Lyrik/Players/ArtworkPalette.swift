@@ -4,7 +4,7 @@ import SwiftUI
 /// Colors pulled from album art: a deep background, a vivid accent, and readable text.
 struct ArtworkPalette: Equatable {
     var background: NSColor
-    var accent: NSColor
+    var accent: NSColor?
     var text: NSColor
     var secondary: NSColor
 
@@ -44,16 +44,16 @@ struct ArtworkPalette: Equatable {
         guard avg.count > 0 else { return nil }
         let base = NSColor(deviceRed: avg.r / avg.count, green: avg.g / avg.count, blue: avg.b / avg.count, alpha: 1)
 
-        var accent: NSColor
-        if let best = buckets.max(by: { $0.weight < $1.weight }), best.weight > 0.5 {
-            accent = NSColor(deviceRed: best.r / best.weight, green: best.g / best.weight, blue: best.b / best.weight, alpha: 1)
-        } else {
-            accent = .white
-        }
-        // Lift the accent so it reads on a dark background.
         var h: CGFloat = 0, s: CGFloat = 0, v: CGFloat = 0
-        accent.getHue(&h, saturation: &s, brightness: &v, alpha: nil)
-        if accent != .white { accent = NSColor(deviceHue: h, saturation: min(s, 0.75), brightness: max(v, 0.92), alpha: 1) }
+        let accent: NSColor?
+        if let best = buckets.max(by: { $0.weight < $1.weight }), best.weight > 0.5 {
+            // Lift the accent so it reads on a dark background.
+            let color = NSColor(deviceRed: best.r / best.weight, green: best.g / best.weight, blue: best.b / best.weight, alpha: 1)
+            color.getHue(&h, saturation: &s, brightness: &v, alpha: nil)
+            accent = NSColor(deviceHue: h, saturation: min(s, 0.75), brightness: max(v, 0.92), alpha: 1)
+        } else {
+            accent = nil
+        }
 
         base.getHue(&h, saturation: &s, brightness: &v, alpha: nil)
         let background = NSColor(deviceHue: h, saturation: min(s * 1.1, 0.8), brightness: min(v, 0.28), alpha: 1)

@@ -33,8 +33,7 @@ struct MenuBarPopover: View {
     }
 
     private var tint: Color {
-        if let p = monitor.palette { return Color(nsColor: p.accent) }
-        return .white
+        monitor.palette?.accent.map { Color(nsColor: $0) } ?? .white
     }
 
     private var header: some View {

@@ -29,6 +29,10 @@ final class GalleryWindowController: NSWindowController, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }
+
+    func windowWillClose(_ notification: Notification) {
+        NSApp.terminate(nil)
+    }
 }
 
 enum GalleryTab: String, CaseIterable, Identifiable {

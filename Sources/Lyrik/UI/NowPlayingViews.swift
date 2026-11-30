@@ -297,8 +297,15 @@ enum PermissionReset {
             let p = Process()
             p.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
             p.arguments = ["reset", "AppleEvents", id]
-            do { try p.run(); p.waitUntilExit() } catch { Log.write("tccutil failed: \(error)") }
+            do {
+                try p.run()
+                p.waitUntilExit()
+            } catch {
+                Log.write("tccutil failed: \(error)")
+                return
+            }
             Log.write("automation answers reset (\(p.terminationStatus))")
+            guard p.terminationStatus == 0 else { return }
             DispatchQueue.main.async { then() }
         }
     }

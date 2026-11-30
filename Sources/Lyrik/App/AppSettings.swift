@@ -190,9 +190,11 @@ struct LyricTheme {
         var accent = NSColor.systemPink
         var backdrop = NSColor.black
         if settings.matchArtwork, let p = palette {
-            highlight = p.accent
-            accent = p.accent
             backdrop = p.background
+            if let tint = p.accent {
+                highlight = tint
+                accent = tint
+            }
         }
         return LyricTheme(text: Color(nsColor: text), secondary: Color(nsColor: secondary), highlight: Color(nsColor: highlight),
                           accent: Color(nsColor: accent), backdrop: Color(nsColor: backdrop),

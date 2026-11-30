@@ -4,7 +4,7 @@ import SwiftUI
 enum LyrikAccent {
     static let brand = Color(red: 0.93, green: 0.36, blue: 0.62)
     @MainActor static func current(_ monitor: NowPlayingMonitor) -> Color {
-        monitor.palette.map { Color(nsColor: $0.accent) } ?? brand
+        monitor.palette?.accent.map { Color(nsColor: $0) } ?? brand
     }
 }
 
